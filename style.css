@@ -1,0 +1,349 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --merah-tua: crimson;
+  --hijau: #1a6b4a;
+  --hijau-muda: #e8f5ef;
+  --emas: #b8860b;
+  --emas-muda: #fdf6e3;
+  --krem: #faf7f2;
+  --teks: #2c2416;
+  --teks-abu: #6b5e4e;
+  --border: #ddd0b8;
+  --putih: #ffffff;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: var(--krem);
+  color: var(--teks);
+  line-height: 1.7;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(135deg, #0f4a32 0%, #1a6b4a 60%, #0f4a32 100%);
+  color: white;
+  text-align: center;
+  padding: 3rem 1.5rem 2.5rem;
+
+  .bismillah {
+    font-family: "Amiri", serif;
+    font-size: 2rem;
+    color: #f0d080;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .ornamen-garis {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 1.2rem 0;
+    position: relative;
+  }
+
+  .ornamen-garis::before,
+  .ornamen-garis::after {
+    content: "";
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(240, 208, 128, 0.6)
+    );
+  }
+
+  .ornamen-garis::after {
+    background: linear-gradient(to left, transparent, rgba(240, 208, 128, 0.6));
+  }
+
+  .ornamen-bintang {
+    color: #f0d080;
+    font-size: 1.2rem;
+    letter-spacing: 0.3rem;
+  }
+
+  h1 {
+    font-family: "Amiri", serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+
+  p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 0.5rem;
+    position: relative;
+  }
+}
+
+/* ===== NAVIGASI NAMA-NAMA NABI ===== */
+.nav-nabi {
+  background: var(--putih);
+  border-bottom: 2px solid var(--border);
+  padding: 1rem 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .nav-btn {
+    background: var(--krem);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+    font-family: "Nunito", sans-serif;
+    font-weight: 600;
+    color: var(--teks-abu);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-btn:hover,
+  .nav-btn.aktif {
+    background: var(--hijau);
+    border-color: var(--hijau);
+    color: white;
+  }
+}
+
+/* ===== KONTEN UTAMA ===== */
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ===== KARTU NABI  / BACKGROUND CONTENT===== */
+.kartu-nabi {
+  background: var(--putih);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.kartu-nabi.tampil {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* UNTUK MENGATUR HEADER CONTENT NABI */
+.kartu-header {
+  background: linear-gradient(135deg, #1a6b4a, #0f4a32);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+
+  .nabi-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(240, 208, 128, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: "Amiri", serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+  }
+
+  .salam {
+    font-size: 0.85rem;
+    color: rgba(240, 208, 128, 0.9);
+    margin-top: 0.1rem;
+  }
+
+  .nomor-nabi {
+    margin-left: auto;
+    font-family: "Amiri", serif;
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.2);
+    font-weight: 700;
+  }
+}
+
+/* ===== FAKTA RINGKAS ===== */
+.fakta-bar {
+  background: var(--emas-muda);
+  border-bottom: 1.5px solid #e8d8a0;
+  padding: 0.8rem 2rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+
+  .fakta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    color: var(--teks-abu);
+
+    strong {
+      color: var(--emas);
+    }
+  }
+}
+
+/* ===== ISI KISAH ===== */
+.isi-kisah {
+  padding: 1.75rem 2rem;
+
+  p {
+    font-size: 1rem;
+    color: var(--teks);
+    line-height: 1.85;
+    margin-bottom: 1.1rem;
+    text-align: justify;
+  }
+}
+
+/* ===== AYAT ===== */
+.kotak-ayat {
+  background: var(--hijau-muda);
+  border-left: 4px solid var(--hijau);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+
+  .arab {
+    font-family: "Amiri", serif;
+    font-size: 1.3rem;
+    text-align: right;
+    direction: rtl;
+    color: var(--hijau);
+    margin-bottom: 0.4rem;
+  }
+
+  .terjemah {
+    font-size: 0.9rem;
+    color: var(--teks-abu);
+    font-style: italic;
+  }
+
+  .sumber {
+    font-size: 0.78rem;
+    color: var(--hijau);
+    font-weight: 700;
+    margin-top: 0.3rem;
+  }
+}
+
+/* ===== PELAJARAN ===== */
+.seksi-pelajaran {
+  background: var(--emas-muda);
+  border: 1.5px solid #e8d8a0;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--emas);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 0.3rem 0;
+      font-size: 0.92rem;
+      color: var(--teks);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    li::before {
+      content: "✦";
+      color: var(--emas);
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      flex-shrink: 0;
+    }
+  }
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0f2a1f;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.82rem;
+  margin-top: 2rem;
+
+  span {
+    color: #f0d080;
+  }
+}
+
+/* ===== RESPONSIF ===== */
+@media (max-width: 600px) {
+  header h1 {
+    font-size: 1.7rem;
+  }
+  .bismillah {
+    font-size: 1.5rem;
+  }
+  .fakta-bar {
+    padding: 0.8rem 1.25rem;
+    gap: 1rem;
+  }
+  .isi-kisah {
+    padding: 1.25rem;
+  }
+  .kartu-header {
+    padding: 1.25rem;
+  }
+  .kartu-header h2 {
+    font-size: 1.3rem;
+  }
+  .nomor-nabi {
+    display: none;
+  }
+}
