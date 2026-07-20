@@ -17,6 +17,7 @@
   --teks-abu: #6b5e4e;
   --border: #ddd0b8;
   --putih: #ffffff;
+  --biru: #000080;
 }
 
 body {
@@ -28,7 +29,7 @@ body {
 
 /* ===== HEADER ===== */
 header {
-  background: linear-gradient(135deg, #0f4a32 0%, #1a6b4a 60%, #0f4a32 100%);
+  background:var(--hijau);
   color: white;
   text-align: center;
   padding: 3rem 1.5rem 2.5rem;
@@ -88,6 +89,105 @@ header {
     margin-top: 0.5rem;
     position: relative;
   }
+}
+
+.form-mukjizat {
+  background: var(--putih);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.form-mukjizat h3 {
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--hijau);
+  margin-bottom: 1.2rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--teks-abu);
+}
+
+.form-group input[type="text"],
+.form-group select {
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--teks);
+  background: var(--krem);
+  outline: none;
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  border-color: var(--hijau);
+}
+
+.form-group input[type="file"] {
+  font-size: 0.9rem;
+  color: var(--teks-abu);
+}
+
+.tombol-tambah {
+  background: var(--hijau);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tombol-tambah:hover {
+  background: #0f4a32;
+}
+
+/* Tampilan hasil mukjizat */
+.kotak-mukjizat {
+  background: var(--hijau-muda);
+  border: 1.5px solid #b8ddc8;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.kotak-mukjizat img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.kotak-mukjizat .info-mukjizat h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hijau);
+  margin-bottom: 0.3rem;
+}
+
+.kotak-mukjizat .info-mukjizat p {
+  font-size: 0.85rem;
+  color: var(--teks-abu);
 }
 
 /* ===== NAVIGASI NAMA-NAMA NABI ===== */
@@ -321,6 +421,7 @@ footer {
     color: #f0d080;
   }
 }
+
 
 /* ===== RESPONSIF ===== */
 @media (max-width: 600px) {

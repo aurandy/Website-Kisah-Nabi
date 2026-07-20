@@ -1,326 +1,823 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kisah Para Nabi</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kisah Para Nabi</title>
 
-<!-- link font -->
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- link font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-<!-- link css -->
- <link rel="stylesheet" href="style.css">
+    <!-- link css -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
 
-</head>
+  <body>
+    <header>
+      <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="ornamen-garis">
+        <span class="ornamen-bintang">★ ★ ★</span>
+      </div>
+      <h1>Kisah Para Nabi</h1>
+      <p>Mengambil hikmah dari perjalanan para utusan Allah</p>
+    </header>
 
-<body>
- 
-<header>
-  <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
-  <div class="ornamen-garis"><span class="ornamen-bintang">★ ★ ★</span></div>
-  <h1>Kisah Para Nabi</h1>
-  <p>Mengambil hikmah dari perjalanan para utusan Allah</p>
-</header>
-    
-<nav class="nav-nabi">
-  <button class="nav-btn aktif" onclick="tampilKisah('adam', this)">Nabi Adam</button>
-  <button class="nav-btn" onclick="tampilKisah('nuh', this)">Nabi Nuh</button>
-  <button class="nav-btn" onclick="tampilKisah('ibrahim', this)">Nabi Ibrahim</button>
-  <button class="nav-btn" onclick="tampilKisah('yusuf', this)">Nabi Yusuf</button>
-  <button class="nav-btn" onclick="tampilKisah('musa', this)">Nabi Musa</button>
-  <button class="nav-btn" onclick="tampilKisah('isa', this)">Nabi Isa</button>
-  <button class="nav-btn" onclick="tampilKisah('muhammad', this)">Nabi Muhammad</button>
-</nav>
- 
-<main>
- 
-  <!-- NABI ADAM -->
-  <article class="kartu-nabi tampil" id="adam">
-    <div class="kartu-header">
-      <div class="nabi-icon">🌿</div>
-      <div>
-        <h2>Nabi Adam عليه السلام</h2>
-        <div class="salam">Manusia Pertama di Bumi</div>
+    <nav class="nav-nabi">
+      <input
+        type="text"
+        id="pencarianNabi"
+        placeholder="Cari Nama Nabi..."
+        onkeydown="cariNabi(event)"
+      />
+      <button class="nav-btn aktif" onclick="tampilKisah('adam', this)">
+        Nabi Adam
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('nuh', this)">
+        Nabi Nuh
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('ibrahim', this)">
+        Nabi Ibrahim
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('yusuf', this)">
+        Nabi Yusuf
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('musa', this)">
+        Nabi Musa
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('isa', this)">
+        Nabi Isa
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('muhammad', this)">
+        Nabi Muhammad
+      </button>
+      <button class="nav-btn" onclick="tampilKisah('zakaria', this)">
+        Nabi Zakaria
+      </button>
+    </nav>
+
+    <main>
+      <!-- FORM INPUT MUKJIZAT -->
+      <div class="form-mukjizat">
+        <h3>Tambah Mukjizat Nabi</h3>
+
+        <div class="form-group">
+          <label>Pilih Nabi:</label>
+          <select id="pilihNabi">
+            <option value="adam">Nabi Adam</option>
+            <option value="nuh">Nabi Nuh</option>
+            <option value="ibrahim">Nabi Ibrahim</option>
+            <option value="yusuf">Nabi Yusuf</option>
+            <option value="musa">Nabi Musa</option>
+            <option value="isa">Nabi Isa</option>
+            <option value="muhammad">Nabi Muhammad</option>
+            <option value="zakaria">Nabi Zakaria</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Nama Mukjizat:</label>
+          <input
+            type="text"
+            id="namaMukjizat"
+            placeholder="contoh: Tongkat menjadi ular"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Upload Gambar:</label>
+          <input type="file" id="gambarMukjizat" accept="image/*" />
+        </div>
+
+        <button class="tombol-tambah" onclick="tambahMukjizat()">
+          + Tambah Mukjizat
+        </button>
       </div>
-      <div class="nomor-nabi">01</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Gelar:</strong> Abul Basyar (Bapak Manusia)</div>
-      <div class="fakta-item"><strong>Istri:</strong> Siti Hawa</div>
-      <div class="fakta-item"><strong>Disebutkan dalam Al-Qur'an:</strong> 25 kali</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Allah ﷻ menciptakan Nabi Adam a.s. dari tanah liat yang diambil dari berbagai penjuru bumi. Maka dari itulah manusia memiliki berbagai watak dan warna kulit yang berbeda-beda. Setelah ditiupkan ruh padanya, para malaikat dan iblis diperintahkan untuk bersujud kepada Adam sebagai bentuk penghormatan.</p>
-      <p>Iblis menolak dengan sombong, ia berkata bahwa dirinya lebih mulia karena diciptakan dari api, sedangkan Adam dari tanah. Penolakan ini menjadi awal permusuhan iblis terhadap manusia hingga hari kiamat.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ</div>
-        <div class="terjemah">"Dan (ingatlah) ketika Kami berfirman kepada para malaikat, 'Sujudlah kamu kepada Adam!' Maka mereka pun bersujud, kecuali iblis."</div>
-        <div class="sumber">QS. Al-Baqarah: 34</div>
+
+      <!-- NABI ADAM -->
+      <article class="kartu-nabi tampil" id="adam">
+        <div class="kartu-header">
+          <div class="nabi-icon">🥼</div>
+          <div>
+            <h2>Nabi Adam عليه السلام</h2>
+            <div class="salam">Manusia Pertama di Bumi</div>
+          </div>
+          <div class="nomor-nabi">01</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Gelar:</strong> Abul Basyar (Bapak Manusia)
+          </div>
+          <div class="fakta-item"><strong>Istri:</strong> Siti Hawa</div>
+          <div class="fakta-item">
+            <strong>Disebutkan dalam Al-Qur'an:</strong> 25 kali
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Allah ﷻ menciptakan Nabi Adam a.s. dari tanah liat yang diambil dari
+            berbagai penjuru bumi. Maka dari itulah manusia memiliki berbagai
+            watak dan warna kulit yang berbeda-beda. Setelah ditiupkan ruh
+            padanya, para malaikat dan iblis diperintahkan untuk bersujud kepada
+            Adam sebagai bentuk penghormatan.
+          </p>
+          <p>
+            Iblis menolak dengan sombong, ia berkata bahwa dirinya lebih mulia
+            karena diciptakan dari api, sedangkan Adam dari tanah. Penolakan ini
+            menjadi awal permusuhan iblis terhadap manusia hingga hari kiamat.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا
+              إِبْلِيسَ
+            </div>
+            <div class="terjemah">
+              "Dan (ingatlah) ketika Kami berfirman kepada para malaikat,
+              'Sujudlah kamu kepada Adam!' Maka mereka pun bersujud, kecuali
+              iblis."
+            </div>
+            <div class="sumber">QS. Al-Baqarah: 34</div>
+          </div>
+
+          <p>
+            Adam dan Hawa kemudian ditempatkan di surga dan diperbolehkan
+            menikmati segala yang ada di dalamnya, kecuali satu pohon yang
+            dilarang. Namun bisikan iblis berhasil menggoda keduanya sehingga
+            mereka mendekati pohon tersebut. Mereka pun bertobat dengan sepenuh
+            hati, dan Allah ﷻ menerima tobat mereka, lalu menurunkan mereka ke
+            bumi sebagai khalifah.
+          </p>
+          <p>
+            Di bumi, Adam dan Hawa menjalani kehidupan dan memiliki banyak
+            keturunan. Kisah mereka mengajarkan bahwa manusia pada dasarnya
+            lemah dan mudah tergoda, tetapi Allah selalu membuka pintu tobat
+            bagi yang mau kembali.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Kesombongan adalah pangkal kesesatan — iblis jatuh karena merasa
+                lebih mulia dari Adam.
+              </li>
+              <li>
+                Setiap manusia bisa jatuh dalam kesalahan, namun pintu tobat
+                selalu terbuka.
+              </li>
+              <li>
+                Manusia diciptakan sebagai khalifah yang bertanggung jawab di
+                muka bumi.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI NUH -->
+      <article class="kartu-nabi" id="nuh">
+        <div class="kartu-header">
+          <div class="nabi-icon">⛵</div>
+          <div>
+            <h2>Nabi Nuh عليه السلام</h2>
+            <div class="salam">Nabi yang Berdakwah 950 Tahun</div>
+          </div>
+          <div class="nomor-nabi">02</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Usia berdakwah:</strong> 950 tahun
+          </div>
+          <div class="fakta-item">
+            <strong>Mukjizat:</strong> Banjir besar dan bahtera
+          </div>
+          <div class="fakta-item"><strong>Gelar:</strong> Syaikhul Anbiya</div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Nuh a.s. adalah salah satu nabi Ulul Azmi yang diutus kepada
+            kaumnya yang telah terjerumus dalam kemusyrikan. Selama hampir 1.000
+            tahun beliau tanpa henti mengajak kaumnya kembali ke jalan Allah,
+            namun hanya sedikit yang mengikutinya.
+          </p>
+          <p>
+            Kaumnya bahkan mengejek dan mengancamnya. Putranya sendiri, Kan'an,
+            menolak seruan sang ayah dengan keras kepala. Atas perintah Allah,
+            Nabi Nuh membuat sebuah bahtera besar di tengah daratan — sesuatu
+            yang ditertawakan oleh kaumnya.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              فَأَنجَيْنَاهُ وَمَن مَّعَهُ فِي الْفُلْكِ الْمَشْحُونِ
+            </div>
+            <div class="terjemah">
+              "Maka Kami selamatkan dia (Nuh) dan orang-orang yang bersamanya di
+              dalam kapal yang penuh muatan."
+            </div>
+            <div class="sumber">QS. Asy-Syu'ara: 119</div>
+          </div>
+
+          <p>
+            Ketika banjir besar melanda, hanya orang-orang beriman yang selamat
+            bersama Nabi Nuh di dalam bahteranya, beserta sepasang dari tiap
+            jenis hewan. Air bah menenggelamkan seluruh permukaan bumi. Putra
+            Nuh yang durhaka tenggelam meski ayahnya memohon kepada Allah
+            untuknya.
+          </p>
+          <p>
+            Kisah ini mengingatkan bahwa keselamatan tidak ditentukan oleh
+            hubungan darah, tetapi oleh keimanan dan ketakwaan kepada Allah ﷻ.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Kegigihan dalam berdakwah tidak mengenal lelah meski ditolak
+                berkali-kali.
+              </li>
+              <li>
+                Iman tidak bisa diwariskan — setiap orang bertanggung jawab atas
+                pilihannya sendiri.
+              </li>
+              <li>
+                Allah pasti menyelamatkan hamba-Nya yang beriman di saat bencana
+                datang.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI IBRAHIM -->
+      <article class="kartu-nabi" id="ibrahim">
+        <div class="kartu-header">
+          <div class="nabi-icon">🔥</div>
+          <div>
+            <h2>Nabi Ibrahim عليه السلام</h2>
+            <div class="salam">Bapak Para Nabi, Kekasih Allah</div>
+          </div>
+          <div class="nomor-nabi">03</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Gelar:</strong> Khalilullah & Abul Anbiya
+          </div>
+          <div class="fakta-item"><strong>Putra:</strong> Ismail & Ishak</div>
+          <div class="fakta-item">
+            <strong>Membangun:</strong> Ka'bah di Mekkah
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Ibrahim a.s. lahir di tengah masyarakat penyembah berhala.
+            Sejak muda, ia sudah mempertanyakan dan menolak kepercayaan kaumnya.
+            Dengan akal pikirannya yang tajam, ia mencari kebenaran — dari
+            matahari, bulan, hingga bintang — dan akhirnya sampai pada keyakinan
+            bahwa hanya Allah yang layak disembah.
+          </p>
+          <p>
+            Karena menghancurkan berhala-berhala di kuil kaumnya, Ibrahim
+            dibakar hidup-hidup oleh Raja Namrud. Namun atas izin Allah, api
+            yang menyala-nyala itu terasa dingin dan tidak menyakitinya
+            sedikitpun.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ
+            </div>
+            <div class="terjemah">
+              "Kami berfirman, 'Wahai api! Jadilah kamu dingin dan penyelamat
+              bagi Ibrahim!'"
+            </div>
+            <div class="sumber">QS. Al-Anbiya: 69</div>
+          </div>
+
+          <p>
+            Ujian terbesar Nabi Ibrahim adalah perintah Allah untuk menyembelih
+            putra kesayangannya, Ismail. Dengan keimanan yang luar biasa,
+            keduanya bersedia taat. Namun Allah mengganti Ismail dengan seekor
+            domba besar — ini menjadi asal-usul ibadah qurban yang kita lakukan
+            hingga hari ini.
+          </p>
+          <p>
+            Bersama Ismail, Ibrahim membangun Ka'bah di Mekkah sebagai rumah
+            ibadah pertama bagi manusia, tempat yang hingga kini menjadi kiblat
+            seluruh umat Islam di dunia.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Keberanian membela kebenaran meski harus menghadapi bahaya
+                besar.
+              </li>
+              <li>
+                Keimanan sejati adalah menyerahkan segala yang kita cintai
+                kepada Allah.
+              </li>
+              <li>
+                Berpikir kritis dalam mencari kebenaran adalah bagian dari
+                fitrah manusia.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI ADAM -->
+      <article class="kartu-nabi tampil" id="zakaria">
+        <div class="kartu-header">
+          <div class="nabi-icon">🥼</div>
+          <div>
+            <h2>Nabi zakaria عليه السلام</h2>
+            <div class="salam">Manusia Pertama di Bumi</div>
+          </div>
+          <div class="nomor-nabi">01</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Gelar:</strong> Abul Basyar (Bapak Manusia)
+          </div>
+          <div class="fakta-item"><strong>Istri:</strong> Siti Hawa</div>
+          <div class="fakta-item">
+            <strong>Disebutkan dalam Al-Qur'an:</strong> 25 kali
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Allah ﷻ menciptakan Nabi Adam a.s. dari tanah liat yang diambil dari
+            berbagai penjuru bumi. Maka dari itulah manusia memiliki berbagai
+            watak dan warna kulit yang berbeda-beda. Setelah ditiupkan ruh
+            padanya, para malaikat dan iblis diperintahkan untuk bersujud kepada
+            Adam sebagai bentuk penghormatan.
+          </p>
+          <p>
+            Iblis menolak dengan sombong, ia berkata bahwa dirinya lebih mulia
+            karena diciptakan dari api, sedangkan Adam dari tanah. Penolakan ini
+            menjadi awal permusuhan iblis terhadap manusia hingga hari kiamat.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا
+              إِبْلِيسَ
+            </div>
+            <div class="terjemah">
+              "Dan (ingatlah) ketika Kami berfirman kepada para malaikat,
+              'Sujudlah kamu kepada Adam!' Maka mereka pun bersujud, kecuali
+              iblis."
+            </div>
+            <div class="sumber">QS. Al-Baqarah: 34</div>
+          </div>
+
+          <p>
+            Adam dan Hawa kemudian ditempatkan di surga dan diperbolehkan
+            menikmati segala yang ada di dalamnya, kecuali satu pohon yang
+            dilarang. Namun bisikan iblis berhasil menggoda keduanya sehingga
+            mereka mendekati pohon tersebut. Mereka pun bertobat dengan sepenuh
+            hati, dan Allah ﷻ menerima tobat mereka, lalu menurunkan mereka ke
+            bumi sebagai khalifah.
+          </p>
+          <p>
+            Di bumi, Adam dan Hawa menjalani kehidupan dan memiliki banyak
+            keturunan. Kisah mereka mengajarkan bahwa manusia pada dasarnya
+            lemah dan mudah tergoda, tetapi Allah selalu membuka pintu tobat
+            bagi yang mau kembali.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Kesombongan adalah pangkal kesesatan — iblis jatuh karena merasa
+                lebih mulia dari Adam.
+              </li>
+              <li>
+                Setiap manusia bisa jatuh dalam kesalahan, namun pintu tobat
+                selalu terbuka.
+              </li>
+              <li>
+                Manusia diciptakan sebagai khalifah yang bertanggung jawab di
+                muka bumi.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI YUSUF -->
+      <article class="kartu-nabi" id="yusuf">
+        <div class="kartu-header">
+          <div class="nabi-icon">👑</div>
+          <div>
+            <h2>Nabi Yusuf عليه السلام</h2>
+            <div class="salam">Kisah Terbaik dalam Al-Qur'an</div>
+          </div>
+          <div class="nomor-nabi">04</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Keistimewaan:</strong> Ahsanul Qashash (kisah terbaik)
+          </div>
+          <div class="fakta-item">
+            <strong>Mukjizat:</strong> Menafsirkan mimpi
+          </div>
+          <div class="fakta-item">
+            <strong>Jabatan:</strong> Menteri Keuangan Mesir
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Yusuf a.s. adalah putra Nabi Ya'qub yang dianugerahi ketampanan
+            luar biasa dan kepintaran menafsirkan mimpi. Karena iri dengan kasih
+            sayang ayah kepadanya, saudara-saudara Yusuf melemparnya ke dalam
+            sumur dan membohongi ayah mereka bahwa ia telah dimakan serigala.
+          </p>
+          <p>
+            Yusuf kemudian ditemukan oleh kafilah dagang dan dijual sebagai
+            budak di Mesir. Di sana, ia diuji dengan godaan istri majikannya,
+            Zulaikha. Meski ditawari kesenangan dunia, Yusuf memilih penjara
+            daripada berbuat dosa. Ini adalah contoh keteguhan iman yang luar
+            biasa.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ
+              الْمُحْسِنِينَ
+            </div>
+            <div class="terjemah">
+              "Sesungguhnya barangsiapa bertakwa dan bersabar, maka sesungguhnya
+              Allah tidak menyia-nyiakan pahala orang yang berbuat baik."
+            </div>
+            <div class="sumber">QS. Yusuf: 90</div>
+          </div>
+
+          <p>
+            Di penjara, Yusuf menafsirkan mimpi dua tahanan. Kemampuannya
+            akhirnya sampai ke telinga Raja Mesir yang bermimpi tentang tujuh
+            sapi gemuk dan tujuh sapi kurus. Yusuf berhasil menafsirkannya
+            sebagai tanda kemakmuran dan paceklik, lalu diangkat menjadi menteri
+            keuangan.
+          </p>
+          <p>
+            Bertahun-tahun kemudian, saudara-saudaranya datang mencari bantuan
+            pangan dan akhirnya menyadari bahwa orang yang berkuasa di depan
+            mereka adalah Yusuf yang pernah mereka aniaya. Yusuf memaafkan
+            mereka semua dengan lapang dada.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Sabar dalam menghadapi kesulitan pasti akan membuahkan hasil
+                yang indah.
+              </li>
+              <li>
+                Memaafkan orang yang pernah menyakiti adalah tanda kebesaran
+                jiwa.
+              </li>
+              <li>
+                Rencana Allah jauh lebih baik dari yang bisa kita bayangkan.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI MUSA -->
+      <article class="kartu-nabi" id="musa">
+        <div class="kartu-header">
+          <div class="nabi-icon">🌊</div>
+          <div>
+            <h2>Nabi Musa عليه السلام</h2>
+            <div class="salam">
+              Kalimullah, yang Berbicara Langsung dengan Allah
+            </div>
+          </div>
+          <div class="nomor-nabi">05</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item"><strong>Gelar:</strong> Kalimullah</div>
+          <div class="fakta-item"><strong>Kitab:</strong> Taurat</div>
+          <div class="fakta-item">
+            <strong>Mukjizat:</strong> Tongkat membelah laut
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Musa a.s. lahir di masa Raja Fir'aun yang lalim, yang
+            memerintahkan pembunuhan setiap bayi laki-laki Bani Israil. Atas
+            ilham Allah, ibunya menghanyutkan bayi Musa di sungai Nil. Takdir
+            Allah membawa Musa ke istana Fir'aun sendiri, dan dibesarkan oleh
+            keluarga raja yang menindas kaumnya.
+          </p>
+          <p>
+            Setelah dewasa dan berkelana, Allah menyapa Musa di Bukit Sinai
+            melalui sebatang pohon yang menyala tanpa terbakar. Di sanalah ia
+            menerima wahyu kenabian dan perintah untuk menghadap Fir'aun dan
+            membebaskan Bani Israil dari perbudakan.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              فَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنِ اضْرِب بِّعَصَاكَ الْبَحْرَ
+              فَانفَلَقَ
+            </div>
+            <div class="terjemah">
+              "Maka Kami wahyukan kepada Musa, 'Pukullah laut itu dengan
+              tongkatmu,' lalu terbelahlah laut itu."
+            </div>
+            <div class="sumber">QS. Asy-Syu'ara: 63</div>
+          </div>
+
+          <p>
+            Fir'aun menolak ajaran Musa dan mengikuti Bani Israil ketika mereka
+            melarikan diri. Di tepi Laut Merah, Musa memukul air dengan
+            tongkatnya — dan laut pun terbelah menjadi jalan yang bisa dilalui.
+            Bani Israil selamat, sementara Fir'aun dan tentaranya tenggelam.
+          </p>
+          <p>
+            Allah mengabadikan tubuh Fir'aun sebagai pelajaran bagi generasi
+            yang akan datang — sebuah bukti nyata keangkuhan yang berujung
+            kehancuran.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Allah merencanakan pertolongan-Nya bahkan sebelum kita lahir.
+              </li>
+              <li>
+                Pemimpin yang zalim pasti akan binasa di tangan kebenaran.
+              </li>
+              <li>
+                Menghadapi kesulitan dengan tawakal dan doa adalah kunci
+                kemenangan.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI ISA -->
+      <article class="kartu-nabi" id="isa">
+        <div class="kartu-header">
+          <div class="nabi-icon">🌟</div>
+          <div>
+            <h2>Nabi Isa عليه السلام</h2>
+            <div class="salam">Ruhullah, Utusan Allah kepada Bani Israil</div>
+          </div>
+          <div class="nomor-nabi">06</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Gelar:</strong> Al-Masih, Ruhullah
+          </div>
+          <div class="fakta-item"><strong>Kitab:</strong> Injil</div>
+          <div class="fakta-item">
+            <strong>Lahir dari:</strong> Siti Maryam (tanpa ayah)
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Isa a.s. lahir dari seorang perempuan mulia bernama Maryam
+            binti Imran, tanpa seorang ayah — semata-mata atas kehendak Allah.
+            Ketika Maryam membawa bayi Isa ke hadapan kaumnya, mereka menuduhnya
+            berbuat keji. Isa pun berbicara dari dalam buaian membela ibunya.
+          </p>
+          <p>
+            Allah menganugerahi Nabi Isa berbagai mukjizat yang luar biasa:
+            menyembuhkan orang buta sejak lahir, menyembuhkan penyakit kusta,
+            bahkan menghidupkan orang yang sudah mati — semuanya atas izin Allah
+            untuk membuktikan kebenaran risalahnya.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              وَيُكَلِّمُ النَّاسَ فِي الْمَهْدِ وَكَهْلًا وَمِنَ الصَّالِحِينَ
+            </div>
+            <div class="terjemah">
+              "Dan dia berbicara dengan manusia ketika masih dalam buaian dan
+              ketika sudah dewasa, dan dia termasuk orang-orang yang saleh."
+            </div>
+            <div class="sumber">QS. Ali Imran: 46</div>
+          </div>
+
+          <p>
+            Ketika kaum Bani Israil merencanakan pembunuhan terhadapnya, Allah
+            menyelamatkan Nabi Isa dengan mengangkatnya ke langit. Islam
+            meyakini bahwa Nabi Isa tidak disalib, melainkan diselamatkan dan
+            akan turun kembali ke bumi menjelang hari kiamat.
+          </p>
+          <p>
+            Dalam Islam, Nabi Isa adalah hamba dan utusan Allah yang mulia —
+            bukan Tuhan dan bukan anak Tuhan — melainkan manusia pilihan yang
+            membawa risalah tauhid.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Mukjizat diberikan untuk membuktikan kebenaran, bukan untuk
+                mencari kemasyhuran.
+              </li>
+              <li>
+                Kekuatan sejati ada pada keyakinan bahwa Allah selalu melindungi
+                hamba-Nya.
+              </li>
+              <li>
+                Tidak ada yang mustahil bagi Allah — segala sesuatu terjadi
+                dengan perintah "Kun fayakun".
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- NABI MUHAMMAD -->
+      <article class="kartu-nabi" id="muhammad">
+        <div class="kartu-header">
+          <div class="nabi-icon">☪️</div>
+          <div>
+            <h2>Nabi Muhammad ﷺ</h2>
+            <div class="salam">Penutup Para Nabi & Rasul</div>
+          </div>
+          <div class="nomor-nabi">07</div>
+        </div>
+        <div class="fakta-bar">
+          <div class="fakta-item">
+            <strong>Lahir:</strong> 12 Rabiul Awwal, Mekkah
+          </div>
+          <div class="fakta-item"><strong>Kitab:</strong> Al-Qur'an</div>
+          <div class="fakta-item">
+            <strong>Gelar:</strong> Al-Amin (yang dipercaya)
+          </div>
+        </div>
+        <div class="isi-kisah">
+          <p>
+            Nabi Muhammad ﷺ lahir di kota Mekkah, dari keluarga Bani Hasyim.
+            Yatim piatu sejak kecil, beliau diasuh oleh kakeknya Abdul Muthalib
+            lalu pamannya Abu Thalib. Dikenal dengan kejujuran dan akhlaknya
+            yang mulia, beliau mendapat gelar Al-Amin (yang dipercaya) dari
+            masyarakat Mekkah.
+          </p>
+          <p>
+            Pada usia 40 tahun, di Gua Hira, wahyu pertama turun melalui
+            Malaikat Jibril: "Iqra'" (bacalah!). Inilah awal dari risalah Islam
+            yang beliau emban hingga akhir hayatnya. Dakwah beliau dimulai
+            secara sembunyi-sembunyi, lalu terang-terangan di hadapan masyarakat
+            Mekkah yang penuh perlawanan.
+          </p>
+
+          <div class="kotak-ayat">
+            <div class="arab">
+              وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ
+            </div>
+            <div class="terjemah">
+              "Dan Kami tidak mengutus engkau (Muhammad) melainkan untuk menjadi
+              rahmat bagi seluruh alam."
+            </div>
+            <div class="sumber">QS. Al-Anbiya: 107</div>
+          </div>
+
+          <p>
+            Beliau dan para sahabat menghadapi berbagai penyiksaan dan
+            penindasan di Mekkah. Hijrah ke Madinah menjadi titik balik sejarah
+            — di sana beliau membangun masyarakat Islam yang adil dan
+            berperadaban. Dalam 23 tahun, Islam tersebar ke seluruh Jazirah
+            Arab.
+          </p>
+          <p>
+            Akhlak beliau adalah teladan terbaik sepanjang masa — penyayang
+            terhadap keluarga, adil terhadap musuh, lemah lembut kepada yang
+            lemah. Beliau wafat pada usia 63 tahun, meninggalkan dua warisan:
+            Al-Qur'an dan Sunnah yang akan selalu menjadi petunjuk bagi umat
+            manusia.
+          </p>
+
+          <div class="seksi-pelajaran">
+            <h3>✦ Hikmah & Pelajaran</h3>
+            <ul>
+              <li>
+                Kejujuran dan akhlak mulia adalah bekal terbaik dalam hidup dan
+                dakwah.
+              </li>
+              <li>
+                Islam adalah rahmat — tidak memaksa, tetapi mengajak dengan
+                hikmah dan kasih sayang.
+              </li>
+              <li>
+                Keteladanan lebih kuat dari seribu kata — jadikan Rasulullah ﷺ
+                sebagai uswah hasanah.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <p>
+        Dibuat dengan untuk meneladani kisah para nabi &nbsp;|&nbsp;
+        <span>اللَّهُمَّ صَلِّ عَلَى مُحَمَّد</span>
+      </p>
+    </footer>
+
+    <script>
+      function tampilKisah(id, tombol) {
+        document
+          .querySelectorAll(".kartu-nabi")
+          .forEach((k) => k.classList.remove("tampil"));
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("aktif"));
+        document.getElementById(id).classList.add("tampil");
+        tombol.classList.add("aktif");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function cariNabi(event) {
+        if (event.key !== "Enter") return;
+
+        const keyword = document
+          .getElementById("pencarianNabi")
+          .value.toLowerCase();
+        const tombol = document.querySelectorAll(".nav-btn");
+
+        tombol.forEach((btn) => {
+          if (btn.textContent.toLowerCase().includes(keyword)) {
+            btn.click();
+          }
+        });
+      }
+
+      // Create
+      function tambahMukjizat() {
+        // Ambil data dari form
+        const nabiDipilih = document.getElementById("pilihNabi").value;
+        const namaMukjizat = document
+          .getElementById("namaMukjizat")
+          .value.trim();
+        const fileGambar = document.getElementById("gambarMukjizat").files[0];
+
+        // Validasi — pastikan nama mukjizat tidak kosong
+        if (namaMukjizat === "") {
+          alert("Nama mukjizat tidak boleh kosong!");
+          return;
+        }
+
+        // Buat kotak mukjizat baru
+        const kotakBaru = document.createElement("div");
+        kotakBaru.classList.add("kotak-mukjizat");
+
+        // Kalau ada gambar yang diupload
+        if (fileGambar) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            kotakBaru.innerHTML = `
+        <img src="${e.target.result}" alt="${namaMukjizat}" />
+        <div class="info-mukjizat">
+          <h4>✦ ${namaMukjizat}</h4>
+          <p>Mukjizat yang ditambahkan untuk kisah nabi ini.</p>
+        </div>
+      `;
+          };
+          reader.readAsDataURL(fileGambar);
+        } else {
+          // Kalau tidak ada gambar
+          kotakBaru.innerHTML = `
+      <div class="info-mukjizat">
+        <h4>✦ ${namaMukjizat}</h4>
+        <p>Mukjizat yang ditambahkan untuk kisah nabi ini.</p>
       </div>
- 
-      <p>Adam dan Hawa kemudian ditempatkan di surga dan diperbolehkan menikmati segala yang ada di dalamnya, kecuali satu pohon yang dilarang. Namun bisikan iblis berhasil menggoda keduanya sehingga mereka mendekati pohon tersebut. Mereka pun bertobat dengan sepenuh hati, dan Allah ﷻ menerima tobat mereka, lalu menurunkan mereka ke bumi sebagai khalifah.</p>
-      <p>Di bumi, Adam dan Hawa menjalani kehidupan dan memiliki banyak keturunan. Kisah mereka mengajarkan bahwa manusia pada dasarnya lemah dan mudah tergoda, tetapi Allah selalu membuka pintu tobat bagi yang mau kembali.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Kesombongan adalah pangkal kesesatan — iblis jatuh karena merasa lebih mulia dari Adam.</li>
-          <li>Setiap manusia bisa jatuh dalam kesalahan, namun pintu tobat selalu terbuka.</li>
-          <li>Manusia diciptakan sebagai khalifah yang bertanggung jawab di muka bumi.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI NUH -->
-  <article class="kartu-nabi" id="nuh">
-    <div class="kartu-header">
-      <div class="nabi-icon">⛵</div>
-      <div>
-        <h2>Nabi Nuh عليه السلام</h2>
-        <div class="salam">Nabi yang Berdakwah 950 Tahun</div>
-      </div>
-      <div class="nomor-nabi">02</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Usia berdakwah:</strong> 950 tahun</div>
-      <div class="fakta-item"><strong>Mukjizat:</strong> Banjir besar dan bahtera</div>
-      <div class="fakta-item"><strong>Gelar:</strong> Syaikhul Anbiya</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Nuh a.s. adalah salah satu nabi Ulul Azmi yang diutus kepada kaumnya yang telah terjerumus dalam kemusyrikan. Selama hampir 1.000 tahun beliau tanpa henti mengajak kaumnya kembali ke jalan Allah, namun hanya sedikit yang mengikutinya.</p>
-      <p>Kaumnya bahkan mengejek dan mengancamnya. Putranya sendiri, Kan'an, menolak seruan sang ayah dengan keras kepala. Atas perintah Allah, Nabi Nuh membuat sebuah bahtera besar di tengah daratan — sesuatu yang ditertawakan oleh kaumnya.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">فَأَنجَيْنَاهُ وَمَن مَّعَهُ فِي الْفُلْكِ الْمَشْحُونِ</div>
-        <div class="terjemah">"Maka Kami selamatkan dia (Nuh) dan orang-orang yang bersamanya di dalam kapal yang penuh muatan."</div>
-        <div class="sumber">QS. Asy-Syu'ara: 119</div>
-      </div>
- 
-      <p>Ketika banjir besar melanda, hanya orang-orang beriman yang selamat bersama Nabi Nuh di dalam bahteranya, beserta sepasang dari tiap jenis hewan. Air bah menenggelamkan seluruh permukaan bumi. Putra Nuh yang durhaka tenggelam meski ayahnya memohon kepada Allah untuknya.</p>
-      <p>Kisah ini mengingatkan bahwa keselamatan tidak ditentukan oleh hubungan darah, tetapi oleh keimanan dan ketakwaan kepada Allah ﷻ.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Kegigihan dalam berdakwah tidak mengenal lelah meski ditolak berkali-kali.</li>
-          <li>Iman tidak bisa diwariskan — setiap orang bertanggung jawab atas pilihannya sendiri.</li>
-          <li>Allah pasti menyelamatkan hamba-Nya yang beriman di saat bencana datang.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI IBRAHIM -->
-  <article class="kartu-nabi" id="ibrahim">
-    <div class="kartu-header">
-      <div class="nabi-icon">🔥</div>
-      <div>
-        <h2>Nabi Ibrahim عليه السلام</h2>
-        <div class="salam">Bapak Para Nabi, Kekasih Allah</div>
-      </div>
-      <div class="nomor-nabi">03</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Gelar:</strong> Khalilullah & Abul Anbiya</div>
-      <div class="fakta-item"><strong>Putra:</strong> Ismail & Ishak</div>
-      <div class="fakta-item"><strong>Membangun:</strong> Ka'bah di Mekkah</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Ibrahim a.s. lahir di tengah masyarakat penyembah berhala. Sejak muda, ia sudah mempertanyakan dan menolak kepercayaan kaumnya. Dengan akal pikirannya yang tajam, ia mencari kebenaran — dari matahari, bulan, hingga bintang — dan akhirnya sampai pada keyakinan bahwa hanya Allah yang layak disembah.</p>
-      <p>Karena menghancurkan berhala-berhala di kuil kaumnya, Ibrahim dibakar hidup-hidup oleh Raja Namrud. Namun atas izin Allah, api yang menyala-nyala itu terasa dingin dan tidak menyakitinya sedikitpun.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ</div>
-        <div class="terjemah">"Kami berfirman, 'Wahai api! Jadilah kamu dingin dan penyelamat bagi Ibrahim!'"</div>
-        <div class="sumber">QS. Al-Anbiya: 69</div>
-      </div>
- 
-      <p>Ujian terbesar Nabi Ibrahim adalah perintah Allah untuk menyembelih putra kesayangannya, Ismail. Dengan keimanan yang luar biasa, keduanya bersedia taat. Namun Allah mengganti Ismail dengan seekor domba besar — ini menjadi asal-usul ibadah qurban yang kita lakukan hingga hari ini.</p>
-      <p>Bersama Ismail, Ibrahim membangun Ka'bah di Mekkah sebagai rumah ibadah pertama bagi manusia, tempat yang hingga kini menjadi kiblat seluruh umat Islam di dunia.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Keberanian membela kebenaran meski harus menghadapi bahaya besar.</li>
-          <li>Keimanan sejati adalah menyerahkan segala yang kita cintai kepada Allah.</li>
-          <li>Berpikir kritis dalam mencari kebenaran adalah bagian dari fitrah manusia.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI YUSUF -->
-  <article class="kartu-nabi" id="yusuf">
-    <div class="kartu-header">
-      <div class="nabi-icon">👑</div>
-      <div>
-        <h2>Nabi Yusuf عليه السلام</h2>
-        <div class="salam">Kisah Terbaik dalam Al-Qur'an</div>
-      </div>
-      <div class="nomor-nabi">04</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Keistimewaan:</strong> Ahsanul Qashash (kisah terbaik)</div>
-      <div class="fakta-item"><strong>Mukjizat:</strong> Menafsirkan mimpi</div>
-      <div class="fakta-item"><strong>Jabatan:</strong> Menteri Keuangan Mesir</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Yusuf a.s. adalah putra Nabi Ya'qub yang dianugerahi ketampanan luar biasa dan kepintaran menafsirkan mimpi. Karena iri dengan kasih sayang ayah kepadanya, saudara-saudara Yusuf melemparnya ke dalam sumur dan membohongi ayah mereka bahwa ia telah dimakan serigala.</p>
-      <p>Yusuf kemudian ditemukan oleh kafilah dagang dan dijual sebagai budak di Mesir. Di sana, ia diuji dengan godaan istri majikannya, Zulaikha. Meski ditawari kesenangan dunia, Yusuf memilih penjara daripada berbuat dosa. Ini adalah contoh keteguhan iman yang luar biasa.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ</div>
-        <div class="terjemah">"Sesungguhnya barangsiapa bertakwa dan bersabar, maka sesungguhnya Allah tidak menyia-nyiakan pahala orang yang berbuat baik."</div>
-        <div class="sumber">QS. Yusuf: 90</div>
-      </div>
- 
-      <p>Di penjara, Yusuf menafsirkan mimpi dua tahanan. Kemampuannya akhirnya sampai ke telinga Raja Mesir yang bermimpi tentang tujuh sapi gemuk dan tujuh sapi kurus. Yusuf berhasil menafsirkannya sebagai tanda kemakmuran dan paceklik, lalu diangkat menjadi menteri keuangan.</p>
-      <p>Bertahun-tahun kemudian, saudara-saudaranya datang mencari bantuan pangan dan akhirnya menyadari bahwa orang yang berkuasa di depan mereka adalah Yusuf yang pernah mereka aniaya. Yusuf memaafkan mereka semua dengan lapang dada.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Sabar dalam menghadapi kesulitan pasti akan membuahkan hasil yang indah.</li>
-          <li>Memaafkan orang yang pernah menyakiti adalah tanda kebesaran jiwa.</li>
-          <li>Rencana Allah jauh lebih baik dari yang bisa kita bayangkan.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI MUSA -->
-  <article class="kartu-nabi" id="musa">
-    <div class="kartu-header">
-      <div class="nabi-icon">🌊</div>
-      <div>
-        <h2>Nabi Musa عليه السلام</h2>
-        <div class="salam">Kalimullah, yang Berbicara Langsung dengan Allah</div>
-      </div>
-      <div class="nomor-nabi">05</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Gelar:</strong> Kalimullah</div>
-      <div class="fakta-item"><strong>Kitab:</strong> Taurat</div>
-      <div class="fakta-item"><strong>Mukjizat:</strong> Tongkat membelah laut</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Musa a.s. lahir di masa Raja Fir'aun yang lalim, yang memerintahkan pembunuhan setiap bayi laki-laki Bani Israil. Atas ilham Allah, ibunya menghanyutkan bayi Musa di sungai Nil. Takdir Allah membawa Musa ke istana Fir'aun sendiri, dan dibesarkan oleh keluarga raja yang menindas kaumnya.</p>
-      <p>Setelah dewasa dan berkelana, Allah menyapa Musa di Bukit Sinai melalui sebatang pohon yang menyala tanpa terbakar. Di sanalah ia menerima wahyu kenabian dan perintah untuk menghadap Fir'aun dan membebaskan Bani Israil dari perbudakan.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">فَأَوْحَيْنَا إِلَىٰ مُوسَىٰ أَنِ اضْرِب بِّعَصَاكَ الْبَحْرَ فَانفَلَقَ</div>
-        <div class="terjemah">"Maka Kami wahyukan kepada Musa, 'Pukullah laut itu dengan tongkatmu,' lalu terbelahlah laut itu."</div>
-        <div class="sumber">QS. Asy-Syu'ara: 63</div>
-      </div>
- 
-      <p>Fir'aun menolak ajaran Musa dan mengikuti Bani Israil ketika mereka melarikan diri. Di tepi Laut Merah, Musa memukul air dengan tongkatnya — dan laut pun terbelah menjadi jalan yang bisa dilalui. Bani Israil selamat, sementara Fir'aun dan tentaranya tenggelam.</p>
-      <p>Allah mengabadikan tubuh Fir'aun sebagai pelajaran bagi generasi yang akan datang — sebuah bukti nyata keangkuhan yang berujung kehancuran.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Allah merencanakan pertolongan-Nya bahkan sebelum kita lahir.</li>
-          <li>Pemimpin yang zalim pasti akan binasa di tangan kebenaran.</li>
-          <li>Menghadapi kesulitan dengan tawakal dan doa adalah kunci kemenangan.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI ISA -->
-  <article class="kartu-nabi" id="isa">
-    <div class="kartu-header">
-      <div class="nabi-icon">🌟</div>
-      <div>
-        <h2>Nabi Isa عليه السلام</h2>
-        <div class="salam">Ruhullah, Utusan Allah kepada Bani Israil</div>
-      </div>
-      <div class="nomor-nabi">06</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Gelar:</strong> Al-Masih, Ruhullah</div>
-      <div class="fakta-item"><strong>Kitab:</strong> Injil</div>
-      <div class="fakta-item"><strong>Lahir dari:</strong> Siti Maryam (tanpa ayah)</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Isa a.s. lahir dari seorang perempuan mulia bernama Maryam binti Imran, tanpa seorang ayah — semata-mata atas kehendak Allah. Ketika Maryam membawa bayi Isa ke hadapan kaumnya, mereka menuduhnya berbuat keji. Isa pun berbicara dari dalam buaian membela ibunya.</p>
-      <p>Allah menganugerahi Nabi Isa berbagai mukjizat yang luar biasa: menyembuhkan orang buta sejak lahir, menyembuhkan penyakit kusta, bahkan menghidupkan orang yang sudah mati — semuanya atas izin Allah untuk membuktikan kebenaran risalahnya.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">وَيُكَلِّمُ النَّاسَ فِي الْمَهْدِ وَكَهْلًا وَمِنَ الصَّالِحِينَ</div>
-        <div class="terjemah">"Dan dia berbicara dengan manusia ketika masih dalam buaian dan ketika sudah dewasa, dan dia termasuk orang-orang yang saleh."</div>
-        <div class="sumber">QS. Ali Imran: 46</div>
-      </div>
- 
-      <p>Ketika kaum Bani Israil merencanakan pembunuhan terhadapnya, Allah menyelamatkan Nabi Isa dengan mengangkatnya ke langit. Islam meyakini bahwa Nabi Isa tidak disalib, melainkan diselamatkan dan akan turun kembali ke bumi menjelang hari kiamat.</p>
-      <p>Dalam Islam, Nabi Isa adalah hamba dan utusan Allah yang mulia — bukan Tuhan dan bukan anak Tuhan — melainkan manusia pilihan yang membawa risalah tauhid.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Mukjizat diberikan untuk membuktikan kebenaran, bukan untuk mencari kemasyhuran.</li>
-          <li>Kekuatan sejati ada pada keyakinan bahwa Allah selalu melindungi hamba-Nya.</li>
-          <li>Tidak ada yang mustahil bagi Allah — segala sesuatu terjadi dengan perintah "Kun fayakun".</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-  <!-- NABI MUHAMMAD -->
-  <article class="kartu-nabi" id="muhammad">
-    <div class="kartu-header">
-      <div class="nabi-icon">☪️</div>
-      <div>
-        <h2>Nabi Muhammad ﷺ</h2>
-        <div class="salam">Penutup Para Nabi & Rasul</div>
-      </div>
-      <div class="nomor-nabi">07</div>
-    </div>
-    <div class="fakta-bar">
-      <div class="fakta-item"><strong>Lahir:</strong> 12 Rabiul Awwal, Mekkah</div>
-      <div class="fakta-item"><strong>Kitab:</strong> Al-Qur'an</div>
-      <div class="fakta-item"><strong>Gelar:</strong> Al-Amin (yang dipercaya)</div>
-    </div>
-    <div class="isi-kisah">
-      <p>Nabi Muhammad ﷺ lahir di kota Mekkah, dari keluarga Bani Hasyim. Yatim piatu sejak kecil, beliau diasuh oleh kakeknya Abdul Muthalib lalu pamannya Abu Thalib. Dikenal dengan kejujuran dan akhlaknya yang mulia, beliau mendapat gelar Al-Amin (yang dipercaya) dari masyarakat Mekkah.</p>
-      <p>Pada usia 40 tahun, di Gua Hira, wahyu pertama turun melalui Malaikat Jibril: "Iqra'" (bacalah!). Inilah awal dari risalah Islam yang beliau emban hingga akhir hayatnya. Dakwah beliau dimulai secara sembunyi-sembunyi, lalu terang-terangan di hadapan masyarakat Mekkah yang penuh perlawanan.</p>
- 
-      <div class="kotak-ayat">
-        <div class="arab">وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ</div>
-        <div class="terjemah">"Dan Kami tidak mengutus engkau (Muhammad) melainkan untuk menjadi rahmat bagi seluruh alam."</div>
-        <div class="sumber">QS. Al-Anbiya: 107</div>
-      </div>
- 
-      <p>Beliau dan para sahabat menghadapi berbagai penyiksaan dan penindasan di Mekkah. Hijrah ke Madinah menjadi titik balik sejarah — di sana beliau membangun masyarakat Islam yang adil dan berperadaban. Dalam 23 tahun, Islam tersebar ke seluruh Jazirah Arab.</p>
-      <p>Akhlak beliau adalah teladan terbaik sepanjang masa — penyayang terhadap keluarga, adil terhadap musuh, lemah lembut kepada yang lemah. Beliau wafat pada usia 63 tahun, meninggalkan dua warisan: Al-Qur'an dan Sunnah yang akan selalu menjadi petunjuk bagi umat manusia.</p>
- 
-      <div class="seksi-pelajaran">
-        <h3>✦ Hikmah & Pelajaran</h3>
-        <ul>
-          <li>Kejujuran dan akhlak mulia adalah bekal terbaik dalam hidup dan dakwah.</li>
-          <li>Islam adalah rahmat — tidak memaksa, tetapi mengajak dengan hikmah dan kasih sayang.</li>
-          <li>Keteladanan lebih kuat dari seribu kata — jadikan Rasulullah ﷺ sebagai uswah hasanah.</li>
-        </ul>
-      </div>
-    </div>
-  </article>
- 
-</main>
- 
-<footer>
-  <p>Dibuat dengan untuk meneladani kisah para nabi &nbsp;|&nbsp; <span>اللَّهُمَّ صَلِّ عَلَى مُحَمَّد</span></p>
-</footer>
- 
-<script>
-  function tampilKisah(id, tombol) {
-    document.querySelectorAll('.kartu-nabi').forEach(k => k.classList.remove('tampil'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('aktif'));
-    document.getElementById(id).classList.add('tampil');
-    tombol.classList.add('aktif');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-</script>
-</body>
+    `;
+        }
+
+        // Masukkan ke bagian isi kisah nabi yang dipilih
+        const isiKisah = document.querySelector(`#${nabiDipilih} .isi-kisah`);
+        isiKisah.appendChild(kotakBaru);
+
+        // Otomatis pindah ke kisah nabi yang dipilih
+        const tombolNabi = document.querySelector(
+          `[onclick="tampilKisah('${nabiDipilih}', this)"]`,
+        );
+        tombolNabi.click();
+
+        // Kosongkan form setelah submit
+        document.getElementById("namaMukjizat").value = "";
+        document.getElementById("gambarMukjizat").value = "";
+      }
+    </script>
+  </body>
 </html>
